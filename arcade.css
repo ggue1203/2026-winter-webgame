@@ -93,3 +93,16 @@ header p {
     transform: none;
   }
 }
+
+/* 35장: 반응형 */
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+  .tile {
+    padding: 16px;
+  }
+  header h1 {
+    font-size: 28px;
+  }
+}

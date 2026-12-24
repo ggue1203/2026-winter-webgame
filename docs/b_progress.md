@@ -10,6 +10,7 @@
 | 2026-12-24 | 28장: 화면(index.html)과 디자인(style.css). 버튼 최소 높이 44px, 비활성 버튼 흐리게 표시 추가 | games/blackjack/index.html, style.css | 412px·1024px 화면 캡처로 카드·버튼 배치 확인 / 29장 |
 | 2026-12-24 | 29장: Hit·Stand·딜러 17 규칙·승패 판정. 판정은 judge 함수로 분리, 종료 시 포커스를 새 게임 버튼으로 이동 | games/blackjack/script.js | 아래 30장 테스트에 포함 / 30장 |
 | 2026-12-24 | 30장: 플레이어 합계 항상 표시, 딜러 합계는 종료 후에만 표시 (h2 안에 player-total, dealer-total 추가) | games/blackjack/index.html, script.js, docs/b_spec.md | 명세서 테스트 B04~B10 24개 통과 (Node.js 가짜 DOM으로 버스트, 딜러 16/17/A+6, 동점, 딜러 버스트, 종료 후 조작, 진행 중 새 게임 확인). 화면 크기별 확인과 실제 키보드 조작은 35장에서 / 테트리스 22장 |
+| 2026-12-24 | 34장: 공통 홈 링크(← 오락실 홈) 추가 | games/blackjack/index.html, style.css | 링크 경로 일치, 360px 화면에서 표시 확인 / 35장 반응형 점검 완료 |
 
 ## 오류 및 수정
 

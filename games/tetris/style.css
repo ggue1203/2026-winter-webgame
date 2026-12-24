@@ -43,3 +43,15 @@ button:focus-visible {
   outline: 3px solid #fbbf24;
   outline-offset: 2px;
 }
+
+/* 34장: 공통 홈 링크 */
+nav a {
+  display: inline-block;
+  padding: 12px;
+  background: #fff;
+  color: #174a80;
+  border-radius: 8px;
+}
+nav a:focus-visible {
+  outline: 3px solid #2563eb;
+}
