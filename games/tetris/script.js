@@ -91,8 +91,23 @@ function delay() {
   return Math.max(150, 700 - Math.floor(lines / 5) * 80);
 }
 
+// ===== 36장: localStorage 최고 기록 =====
+// 저장된 최고 기록과 비교해 더 큰 값을 저장하고 돌려준다.
+// 저장이 막힌 브라우저에서도 게임이 멈추지 않도록 실패하면 현재 점수를 돌려준다.
+function saveBest(score) {
+  try {
+    const best = Number(localStorage.getItem("arcade:tetris:best")) || 0;
+    const next = Math.max(best, score);
+    localStorage.setItem("arcade:tetris:best", String(next));
+    return next;
+  } catch {
+    return score;
+  }
+}
+let best = saveBest(0); // 시작할 때 저장된 최고 기록 불러오기 (없으면 0)
+
 function showScore() {
-  scoreText.textContent = `점수 ${score} / 레벨 ${level()}`;
+  scoreText.textContent = `점수 ${score} / 레벨 ${level()} / 최고 ${best}`;
 }
 
 // 꽉 찬 줄을 지우고 맨 위에 빈 줄을 채운다
@@ -105,6 +120,7 @@ function clearLines() {
   board = kept;
   lines += n;
   score += n * 100;
+  best = saveBest(score); // 36장: 점수 갱신 직후 최고 기록 저장
   showScore();
 }
 
