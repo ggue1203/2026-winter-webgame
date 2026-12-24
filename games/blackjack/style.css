@@ -1,0 +1,36 @@
+body {
+  background: #164e43;
+  color: white;
+  font-family: system-ui;
+  padding: 16px;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+}
+#dealer,
+#player {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 80px;
+}
+.card {
+  background: white;
+  color: #172033;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 24px;
+}
+.red {
+  color: #b91c1c;
+}
+button {
+  min-height: 44px;
+  padding: 12px;
+  margin: 4px;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

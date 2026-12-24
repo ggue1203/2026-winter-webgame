@@ -7,6 +7,9 @@
 | 2026-12-22 | 26장: 게임 규칙과 개발 시나리오로 기획서 작성 | docs/b_plan.md | - / 기능 명세서 작성 |
 | 2026-12-22 | 기능 명세서 작성 (B01~B10, 상태 설계, UI, 테스트 체크리스트) | docs/b_spec.md | - / 27장 덱 생성·셔플·합계 구현 |
 | 2026-12-22 | 27장: 덱 생성(makeDeck), Fisher–Yates 셔플(shuffle), 합계 계산(total) 구현. 교재 로직 그대로 두고 줄 나눔과 주석만 추가 | games/blackjack/script.js | B01·B02 52장·고유 52장 통과, B03 A+K=21, A+A+9=21, A+A=12, K+Q+2=22, A+6=17 통과 (Node.js로 실행) / 28장 HTML·CSS 화면 |
+| 2026-12-24 | 28장: 화면(index.html)과 디자인(style.css). 버튼 최소 높이 44px, 비활성 버튼 흐리게 표시 추가 | games/blackjack/index.html, style.css | 412px·1024px 화면 캡처로 카드·버튼 배치 확인 / 29장 |
+| 2026-12-24 | 29장: Hit·Stand·딜러 17 규칙·승패 판정. 판정은 judge 함수로 분리, 종료 시 포커스를 새 게임 버튼으로 이동 | games/blackjack/script.js | 아래 30장 테스트에 포함 / 30장 |
+| 2026-12-24 | 30장: 플레이어 합계 항상 표시, 딜러 합계는 종료 후에만 표시 (h2 안에 player-total, dealer-total 추가) | games/blackjack/index.html, script.js, docs/b_spec.md | 명세서 테스트 B04~B10 24개 통과 (Node.js 가짜 DOM으로 버스트, 딜러 16/17/A+6, 동점, 딜러 버스트, 종료 후 조작, 진행 중 새 게임 확인). 화면 크기별 확인과 실제 키보드 조작은 35장에서 / 테트리스 22장 |
 
 ## 오류 및 수정
 

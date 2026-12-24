@@ -1,0 +1,45 @@
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui;
+  background: #0f172a;
+  color: #f8fafc;
+  text-align: center;
+}
+canvas {
+  max-width: 100%;
+  height: auto;
+  background: #172033;
+  border: 2px solid #334155;
+}
+#score {
+  font-size: 18px;
+}
+/* 모바일 버튼: [왼쪽][회전][오른쪽] / 가운데 [하강] */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 280px;
+  margin: 0 auto 12px;
+}
+#down {
+  grid-column: 2;
+}
+button {
+  min-height: 44px;
+  padding: 10px 14px;
+  font-size: 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  touch-action: manipulation; /* 빠르게 연속 탭해도 화면이 확대되지 않게 */
+}
+#restart {
+  background: #475569;
+}
+button:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}

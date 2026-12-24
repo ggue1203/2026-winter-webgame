@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>테트리스</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>테트리스</h1>
+  <canvas id="board" width="240" height="480"></canvas>
+  <p id="score" aria-live="polite">점수 0 / 레벨 1</p>
+
+  <!-- 25장: 모바일 조작 버튼 -->
+  <div class="controls">
+    <button id="left" type="button">왼쪽</button>
+    <button id="rotate" type="button">회전</button>
+    <button id="right" type="button">오른쪽</button>
+    <button id="down" type="button">하강</button>
+  </div>
+  <button id="restart" type="button">재시작</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>캠퍼스 가위바위보</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="board">
+    <header class="top">
+      <h1>캠퍼스 가위바위보</h1>
+      <p id="round" hidden>1 / 5</p>
+    </header>
+
+    <!-- 시작 화면 (ready 상태에서만 보임) -->
+    <section id="start-screen">
+      <p>컴퓨터와 5라운드 대결</p>
+      <p class="sub">무승부도 1라운드로 계산</p>
+      <button id="start" type="button">시작</button>
+    </section>
+
+    <!-- 게임 화면 (시작 후 보임) -->
+    <section id="game-screen" hidden>
+      <div class="scoreboard">
+        <span>승 <strong id="wins">0</strong></span>
+        <span>패 <strong id="losses">0</strong></span>
+        <span>무 <strong id="draws">0</strong></span>
+      </div>
+
+      <div class="duel">
+        <div class="duel-card">
+          <span class="label">나</span>
+          <span id="player-choice" class="pick">?</span>
+        </div>
+        <span class="vs">VS</span>
+        <div class="duel-card">
+          <span class="label">컴퓨터</span>
+          <span id="computer-choice" class="pick">?</span>
+        </div>
+      </div>
+
+      <p id="message" aria-live="polite">가위, 바위, 보를 선택!</p>
+
+      <div class="choices">
+        <button id="scissors" type="button" class="choice">가위</button>
+        <button id="rock" type="button" class="choice">바위</button>
+        <button id="paper" type="button" class="choice">보</button>
+      </div>
+
+      <div class="actions">
+        <button id="next" type="button">다음 라운드</button>
+        <button id="restart" type="button">재시작</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
