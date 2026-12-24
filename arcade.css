@@ -1,0 +1,95 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: system-ui;
+  background: #eef2f7;
+  color: #172033;
+}
+header,
+.games {
+  max-width: 1000px;
+  margin: 24px auto;
+}
+header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+header p {
+  margin: 0;
+  color: #475569;
+}
+
+/* 카드형 메뉴: 화면 폭에 맞춰 자동으로 줄바꿈 */
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+.tile {
+  --accent: #2563eb; /* 게임별 강조색 */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-top: 6px solid var(--accent);
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.tile-rps {
+  --accent: #2563eb;
+}
+.tile-tetris {
+  --accent: #0e7490;
+}
+.tile-blackjack {
+  --accent: #15803d;
+}
+.tile h2,
+.tile p {
+  margin: 0;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font-size: 32px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 12%, white);
+}
+.tags {
+  font-size: 14px;
+  color: #475569;
+}
+.play {
+  margin-top: auto;
+  padding-top: 8px;
+  font-weight: bold;
+  color: var(--accent);
+}
+
+/* 마우스를 올리면 살짝 떠오르고, 키보드 포커스는 테두리로 표시 */
+.tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(23, 32, 51, 0.12);
+}
+.tile:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+/* 움직임 줄이기를 설정한 사용자에게는 애니메이션을 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+  .tile:hover {
+    transform: none;
+  }
+}

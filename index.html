@@ -1,45 +1,38 @@
 <!doctype html>
 <html lang="ko">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>나의 프로필</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <title>캠퍼스 오락실</title>
+  <link rel="stylesheet" href="arcade.css">
 </head>
-
 <body>
-  <main class="card">
-    <nav class="menu">
-      <a href="index.html">홈</a>
-      <a href="about.html">소개</a>
-    </nav>
-    <h1>나의 프로필</h1>
-    <img src="profile.jpg" alt="프로필 사진" width="160">
-    <p>웹 개발을 배우는 약학과 학생입니다.</p>
-    <h2>관심 분야</h2>
-    <ul>
-      <li>인공지능</li>
-      <li>웹 디자인</li>
-      <li>게임 개발</li>
-    </ul>
-    <h2>학습 목표</h2>
-    <ol>
-      <li>HTML로 웹페이지 구조 만들기</li>
-      <li>CSS로 화면 꾸미기</li>
-      <li>JavaScript로 웹 게임 완성하기</li>
-    </ol>
-    <section>
-      <h2>클릭 카운터</h2>
-      <p id="count">0</p>
-      <button id="plus" type="button">+1</button>
-      <button id="minus" type="button">-1</button>
-      <button id="reset" type="button">초기화</button>
-      <p id="message"></p>
-    </section>
-    <a href="about.html">자세히 보기</a>
+  <header>
+    <h1>캠퍼스 오락실</h1>
+    <p>게임을 선택하세요.</p>
+  </header>
+  <main class="games">
+    <a class="tile tile-rps" href="games/rps/index.html">
+      <span class="icon" aria-hidden="true">✊</span>
+      <h2>가위바위보</h2>
+      <p>컴퓨터와 대결</p>
+      <p class="tags">5라운드 · 버튼 조작</p>
+      <span class="play">플레이 <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="tile tile-tetris" href="games/tetris/index.html">
+      <span class="icon" aria-hidden="true">🧱</span>
+      <h2>테트리스</h2>
+      <p>블록 퍼즐</p>
+      <p class="tags">방향키 · 터치 버튼</p>
+      <span class="play">플레이 <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="tile tile-blackjack" href="games/blackjack/index.html">
+      <span class="icon" aria-hidden="true">🃏</span>
+      <h2>카드 21</h2>
+      <p>교육용 블랙잭</p>
+      <p class="tags">Hit · Stand · 베팅 없음</p>
+      <span class="play">플레이 <span aria-hidden="true">→</span></span>
+    </a>
   </main>
 </body>
-
 </html>
