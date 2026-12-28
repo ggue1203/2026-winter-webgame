@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>실시간 대기방 · 아케이드 오락실</title>
+  <link rel="stylesheet" href="arcade.css">
+  <style>
+    header {
+      max-width: 560px;
+    }
+    .lobby {
+      max-width: 560px;
+      margin: 24px auto;
+      padding: 24px;
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+    }
+    .lobby label {
+      display: block;
+      margin-bottom: 12px;
+    }
+    .lobby input {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      margin-top: 4px;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    .lobby-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lobby-buttons button {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .lobby-buttons button:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+    }
+    .lobby-buttons #leave {
+      background: #475569;
+    }
+    #status {
+      min-height: 1.5em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p><a href="index.html">← 오락실 홈</a></p>
+    <h1>💬 실시간 대기방</h1>
+    <p>같은 방 이름으로 들어온 사람끼리 연결돼요. 공개 방이라 누구나 들어올 수 있으니 실제 이름이나 연락처는 쓰지 마세요.</p>
+  </header>
+  <main class="lobby">
+    <label>별명 <input id="nickname" maxlength="20" placeholder="별명" autocomplete="off"></label>
+    <label>방 이름 (영문·숫자·_·-) <input id="room" maxlength="30" value="classroom" autocomplete="off"></label>
+    <div class="lobby-buttons">
+      <button id="join" type="button">입장</button>
+      <button id="ready" type="button" disabled>준비</button>
+      <button id="leave" type="button">퇴장</button>
+    </div>
+    <p id="status" aria-live="polite"></p>
+    <ul id="members"></ul>
+    <p id="message" aria-live="polite"></p>
+  </main>
+  <script type="module" src="lobby.js"></script>
+</body>
+</html>
