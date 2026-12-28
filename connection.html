@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>연결 확인</title>
+</head>
+<body>
+  <p id="status">연결 중</p>
+  <script type="module">
+    import { supabase } from "./lib/supabase.js";
+
+    // scores 테이블에서 기록 1개만 읽어 본다 (44장 SELECT 정책 확인)
+    const { data, error } = await supabase.from("scores").select("nickname,score").limit(1);
+    document.querySelector("#status").textContent = error
+      ? error.message
+      : "연결 성공: " + data.length + "개";
+  </script>
+</body>
+</html>
