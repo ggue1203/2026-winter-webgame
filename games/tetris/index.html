@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>테트리스</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../lib/save-box.css">
 </head>
 <body>
   <nav aria-label="공통 메뉴">
@@ -23,6 +24,17 @@
   </div>
   <button id="restart" type="button">재시작</button>
 
+  <!-- 46장: 게임 오버 후 기록 저장 -->
+  <section id="save-box" class="save-box" hidden>
+    <label>별명 <input id="nickname" type="text" maxlength="20" autocomplete="off"></label>
+    <button id="save-score" type="button">기록 저장</button>
+    <p id="save-status" aria-live="polite"></p>
+  </section>
+
   <script src="script.js"></script>
+  <script type="module">
+    import { mountSaveBox } from "../../lib/save-box.js";
+    mountSaveBox("tetris");
+  </script>
 </body>
 </html>

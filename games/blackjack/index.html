@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>카드 21</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../lib/save-box.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -18,9 +19,19 @@
     <h2>플레이어 <span id="player-total"></span></h2>
     <div id="player"></div>
     <p id="result" aria-live="polite"></p>
+    <p id="streak">현재 연승 0</p>
     <button id="hit">Hit</button>
     <button id="stand">Stand</button>
     <button id="new">새 게임</button>
+    <section id="save-box" class="save-box" hidden>
+      <label>별명 <input id="nickname" type="text" maxlength="20" autocomplete="off"></label>
+      <button id="save-score" type="button">기록 저장</button>
+      <p id="save-status" aria-live="polite"></p>
+    </section>
   </main>
+  <script type="module">
+    import { mountSaveBox } from "../../lib/save-box.js";
+    mountSaveBox("blackjack");
+  </script>
 </body>
 </html>

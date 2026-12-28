@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>캠퍼스 가위바위보</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../lib/save-box.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -56,7 +57,16 @@
         <button id="next" type="button">다음 라운드</button>
         <button id="restart" type="button">재시작</button>
       </div>
+      <section id="save-box" class="save-box" hidden>
+        <label>별명 <input id="nickname" type="text" maxlength="20" autocomplete="off"></label>
+        <button id="save-score" type="button">기록 저장</button>
+        <p id="save-status" aria-live="polite"></p>
+      </section>
     </section>
   </main>
+  <script type="module">
+    import { mountSaveBox } from "../../lib/save-box.js";
+    mountSaveBox("rps");
+  </script>
 </body>
 </html>

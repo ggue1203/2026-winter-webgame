@@ -135,6 +135,8 @@ function spawn() {
     over = true;
     clearTimeout(timer);
     scoreText.textContent += " / 게임 오버";
+    // 46장: 기록 저장 화면(save.js)에 알림
+    document.dispatchEvent(new CustomEvent("score:ready", { detail: { score, text: `${score}점`, focus: true } }));
   }
 }
 
@@ -189,6 +191,7 @@ document.querySelector("#restart").addEventListener("click", () => {
   score = 0;
   lines = 0;
   over = false;
+  document.dispatchEvent(new CustomEvent("score:reset")); // 46장: 저장 칸 닫기
   spawn();
   showScore();
   draw();

@@ -45,6 +45,7 @@ let deck = [];
 let player = [];
 let dealer = [];
 let done = false; // 게임이 끝났는지 여부
+let streak = 0; // 46장: 현재 연승 (이기면 +1, 무승부는 유지, 지면 끝)
 
 const hitButton = document.querySelector("#hit");
 const standButton = document.querySelector("#stand");
@@ -76,6 +77,15 @@ function render() {
   document.querySelector("#dealer-total").textContent = done ? `(합계 ${total(dealer)})` : "";
   hitButton.disabled = done;
   standButton.disabled = done;
+  document.querySelector("#streak").textContent = `현재 연승 ${streak}`;
+}
+
+// 46장: 연승이 끝나면 그 기록을 저장할 수 있게 알리고 0으로 되돌린다
+function endStreak() {
+  if (streak > 0) {
+    document.dispatchEvent(new CustomEvent("score:ready", { detail: { score: streak, text: `연승 ${streak}회` } }));
+  }
+  streak = 0;
 }
 
 // 승패 판정: 두 합계만 받아서 결과를 돌려준다 (Console에서 직접 테스트 가능)
@@ -93,6 +103,8 @@ function judge(playerTotal, dealerTotal) {
 function finish(message) {
   const hadFocus = document.activeElement === hitButton || document.activeElement === standButton;
   done = true;
+  if (message === "승리") streak++;
+  else if (message !== "무승부") endStreak(); // 패배, 버스트
   resultText.textContent = message;
   render();
   // 키보드 사용자가 길을 잃지 않도록 비활성화된 버튼 대신 새 게임으로 포커스 이동
@@ -103,6 +115,7 @@ function finish(message) {
 
 // 새 게임: 덱을 섞고 2장씩 나눠 준다
 function start() {
+  if (!done && player.length > 0) endStreak(); // 진행 중에 새 게임을 누르면 연승이 끝난다
   deck = shuffle(makeDeck());
   player = [deck.pop(), deck.pop()];
   dealer = [deck.pop(), deck.pop()];

@@ -87,6 +87,7 @@ function render() {
 // ===== 동작 =====
 // R07 시작 / R04 재시작 공통: 모든 값을 초기화하고 1라운드 선택 대기
 function resetGame() {
+  document.dispatchEvent(new CustomEvent("score:reset")); // 46장: 저장 칸 닫기
   round = 1;
   wins = 0;
   losses = 0;
@@ -124,6 +125,10 @@ function choose(choice) {
   else draws++;
   state = round === MAX_ROUND ? "finished" : "review";
   render();
+  if (state === "finished") {
+    // 46장: 이긴 횟수(0~5)를 저장할 수 있게 알림
+    document.dispatchEvent(new CustomEvent("score:ready", { detail: { score: wins, text: `${wins}승` } }));
+  }
   (state === "finished" ? restartButton : nextButton).focus();
 }
 
