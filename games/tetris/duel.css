@@ -1,4 +1,4 @@
-/* 51장: 블록 릴레이 2인 대전 (입장 화면과 상태 문구 디자인은 lib/rooms.css) */
+/* 51·52장: 블록 릴레이 2인 대전 (입장 화면과 상태 문구 디자인은 lib/rooms.css) */
 
 .entry-forms p {
   margin: 0;
@@ -24,6 +24,9 @@
   margin-bottom: 8px;
   overflow-wrap: anywhere;
 }
+.boards canvas:focus {
+  outline: none; /* 조작 대상 표시는 카드 테두리가 맡는다 */
+}
 .boards canvas {
   display: block;
   max-width: 100%;
@@ -45,6 +48,8 @@
 }
 /* 조작 버튼: [왼쪽][회전][오른쪽] / [아래로][바로 내리기] */
 .controls {
+  touch-action: manipulation; /* 빠르게 두 번 눌러도 화면이 확대되지 않게 */
+  scroll-margin-bottom: 12px;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 10px;
@@ -66,6 +71,12 @@
 }
 .room-buttons .btn {
   min-width: 110px;
+}
+
+.keys {
+  margin: 14px 0 0;
+  font-size: 14px;
+  text-align: center;
 }
 
 @media (max-width: 600px) {

@@ -43,18 +43,18 @@
           <div class="boards">
             <article class="mine">
               <h2 id="my-name">나</h2>
-              <canvas id="mine" width="192" height="336" role="img" aria-label="내 블록 보드"></canvas>
-              <p id="my-score">점수 0</p>
+              <canvas id="mine" tabindex="-1" width="192" height="336" role="img" aria-label="내 블록 보드"></canvas>
+              <p id="my-score">점수 0 / 0줄</p>
             </article>
             <article>
               <h2 id="their-name">상대</h2>
               <canvas id="other" width="192" height="336" role="img" aria-label="상대 블록 보드"></canvas>
-              <p id="their-score">점수 0</p>
+              <p id="their-score">점수 0 / 0줄</p>
             </article>
           </div>
-          <p id="result" role="status"></p>
+          <p id="result"></p>
         </div>
-        <div class="controls" role="group" aria-label="내 블록 조작">
+        <div id="controls" class="controls" role="group" aria-label="내 블록 조작">
           <button class="btn" type="button" data-move="left" disabled>왼쪽</button>
           <button class="btn" type="button" data-move="turn" disabled>회전</button>
           <button class="btn" type="button" data-move="right" disabled>오른쪽</button>
@@ -65,6 +65,7 @@
           <button id="ready" class="btn btn-pink" type="button" disabled>준비</button>
           <button id="leave" class="btn btn-ghost" type="button">퇴장</button>
         </div>
+        <p class="keys">키보드: ← → 이동 · ↑ 회전 · ↓ 아래로 · 스페이스 바로 내리기</p>
       </section>
     </main>
   </div>
