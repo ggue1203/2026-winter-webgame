@@ -4,25 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>테트리스</title>
+  <link rel="stylesheet" href="../../theme/theme.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../../lib/save-box.css">
 </head>
 <body>
-  <nav aria-label="공통 메뉴">
-    <a href="../../index.html">← 오락실 홈</a>
+  <nav class="top-nav" aria-label="공통 메뉴">
+    <a class="home-chip" href="../../index.html">← 오락실 홈</a>
   </nav>
-  <h1>테트리스</h1>
-  <canvas id="board" width="240" height="480"></canvas>
-  <p id="score" aria-live="polite">점수 0 / 레벨 1 / 최고 0</p>
+  <main class="console">
+  <h1 class="console-label">테트리스</h1>
+  <div class="screen tetris-screen">
+    <canvas id="board" width="240" height="480"></canvas>
+    <p id="score" aria-live="polite">점수 0 / 레벨 1 / 최고 0</p>
+  </div>
 
   <!-- 25장: 모바일 조작 버튼 -->
   <div class="controls">
-    <button id="left" type="button">왼쪽</button>
-    <button id="rotate" type="button">회전</button>
-    <button id="right" type="button">오른쪽</button>
-    <button id="down" type="button">하강</button>
+    <button id="left" type="button" class="btn">왼쪽</button>
+    <button id="rotate" type="button" class="btn">회전</button>
+    <button id="right" type="button" class="btn">오른쪽</button>
+    <button id="down" type="button" class="btn">하강</button>
   </div>
-  <button id="restart" type="button">재시작</button>
+  <button id="restart" type="button" class="btn btn-pink">재시작</button>
 
   <!-- 46장: 게임 오버 후 기록 저장 -->
   <section id="save-box" class="save-box" hidden>
@@ -30,6 +34,7 @@
     <button id="save-score" type="button">기록 저장</button>
     <p id="save-status" aria-live="polite"></p>
   </section>
+  </main>
 
   <script src="script.js"></script>
   <script type="module">

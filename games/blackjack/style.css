@@ -1,48 +1,56 @@
-body {
-  background: #164e43;
-  color: white;
-  font-family: system-ui;
-  padding: 16px;
-}
-main {
+/* 카드 21: 게임기 틀 안의 녹색 카드 테이블 (색·글꼴·버튼은 theme/theme.css) */
+.top-nav,
+.console {
   max-width: 600px;
-  margin: auto;
+  margin-left: auto;
+  margin-right: auto;
 }
-#dealer,
-#player {
+.table {
+  background: #164e43;
+}
+.table h2 {
+  margin: 4px 0 8px;
+  font-size: 18px;
+  color: #fff;
+}
+.hand {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  min-height: 80px;
+  min-height: 84px;
 }
 .card {
-  background: white;
-  color: #172033;
-  padding: 16px;
+  min-width: 52px;
+  padding: 14px 12px;
+  border: 3px solid var(--ink);
   border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
   font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
 }
 .red {
-  color: #b91c1c;
+  color: #c81e1e;
 }
-button {
-  min-height: 44px;
-  padding: 12px;
-  margin: 4px;
+#result {
+  min-height: 1.5em;
+  margin: 12px 0 4px;
+  font-family: var(--font-pixel);
+  font-size: 20px;
 }
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+#streak {
+  margin: 0;
+  color: var(--yellow);
 }
-
-/* 34장: 공통 홈 링크 */
-nav a {
-  display: inline-block;
-  padding: 12px;
-  background: #fff;
-  color: #174a80;
-  border-radius: 8px;
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
 }
-nav a:focus-visible {
-  outline: 3px solid #2563eb;
+.controls .btn {
+  flex: 1 1 auto;
 }

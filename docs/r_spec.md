@@ -123,6 +123,8 @@ ready → 시작 → choosing
 
 ### 4.3 디자인 시스템
 
+> 2026-12-30 팝 테마 적용 후: 페이지 배경, 버튼, 글꼴, 포커스는 `theme/theme.css`를 따른다. 아래 색은 게임기 화면(`.screen`) 안에만 쓴다. (설계: `docs/superpowers/specs/2026-12-28-arcade-pop-theme-design.md`)
+
 | 항목 | 기준 |
 |---|---|
 | 전체 배경 | #0F172A |

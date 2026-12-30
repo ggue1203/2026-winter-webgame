@@ -4,7 +4,7 @@ const W = 10; // 열 수
 const H = 20; // 행 수
 const S = 24; // 한 칸 크기(px)
 
-// 0은 빈칸, 1은 고정된 블록
+// 0은 빈칸, 1~7은 고정된 블록의 색 번호 (COLORS 참고)
 function emptyBoard() {
   return Array.from({ length: H }, () => Array(W).fill(0));
 }
@@ -20,11 +20,15 @@ const shapes = [
   [[0, 1, 1], [1, 1, 0]],     // S
   [[1, 1, 0], [0, 1, 1]],     // Z
 ];
-let piece = null; // 현재 블록 { shape, x, y }
+let piece = null; // 현재 블록 { shape, x, y, color }
+
+// 블록 색: 번호 = shapes 순서 + 1 (0번은 빈칸이라 비워 둠)
+const COLORS = ["", "#5ce1e6", "#ffd23f", "#b57cff", "#ff8a3d", "#2f62d8", "#3ddc84", "#ff4d4d"];
+//                  I          O          T          L          J          S          Z
 
 // 한 칸 그리기 (칸 사이에 1px 틈)
-function cell(x, y) {
-  ctx.fillStyle = "#60a5fa";
+function cell(x, y, color) {
+  ctx.fillStyle = color;
   ctx.fillRect(x * S, y * S, S - 1, S - 1);
 }
 
@@ -33,12 +37,12 @@ function draw() {
   ctx.clearRect(0, 0, W * S, H * S);
   board.forEach((row, y) => {
     row.forEach((v, x) => {
-      if (v) cell(x, y);
+      if (v) cell(x, y, COLORS[v]);
     });
   });
   piece.shape.forEach((row, y) => {
     row.forEach((v, x) => {
-      if (v) cell(piece.x + x, piece.y + y);
+      if (v) cell(piece.x + x, piece.y + y, COLORS[piece.color]);
     });
   });
 }
@@ -126,10 +130,12 @@ function clearLines() {
 
 // 새 블록 생성. 시작 위치가 막혀 있으면 게임 오버
 function spawn() {
+  const index = Math.floor(Math.random() * shapes.length);
   piece = {
-    shape: shapes[Math.floor(Math.random() * shapes.length)],
+    shape: shapes[index],
     x: 3,
     y: 0,
+    color: index + 1,
   };
   if (collide(piece.shape, piece.x, piece.y)) {
     over = true;
@@ -146,7 +152,7 @@ function tick() {
   if (!move(0, 1)) {
     piece.shape.forEach((row, y) => {
       row.forEach((v, x) => {
-        if (v) board[piece.y + y][piece.x + x] = 1;
+        if (v) board[piece.y + y][piece.x + x] = piece.color;
       });
     });
     clearLines();

@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>캠퍼스 가위바위보</title>
+  <link rel="stylesheet" href="../../theme/theme.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../../lib/save-box.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <nav aria-label="공통 메뉴">
-    <a href="../../index.html">← 오락실 홈</a>
+  <nav class="top-nav" aria-label="공통 메뉴">
+    <a class="home-chip" href="../../index.html">← 오락실 홈</a>
   </nav>
-  <main class="board">
-    <header class="top">
-      <h1>캠퍼스 가위바위보</h1>
-      <p id="round" hidden>1 / 5</p>
-    </header>
+  <main class="console">
+    <h1 class="console-label">캠퍼스 가위바위보</h1>
+    <div class="screen board">
+    <p id="round" hidden>1 / 5</p>
 
     <!-- 시작 화면 (ready 상태에서만 보임) -->
     <section id="start-screen">
       <p>컴퓨터와 5라운드 대결</p>
       <p class="sub">무승부도 1라운드로 계산</p>
-      <button id="start" type="button">시작</button>
+      <button id="start" type="button" class="btn">시작</button>
     </section>
 
     <!-- 게임 화면 (시작 후 보임) -->
@@ -48,14 +48,14 @@
       <p id="message" aria-live="polite">가위, 바위, 보를 선택!</p>
 
       <div class="choices">
-        <button id="scissors" type="button" class="choice">가위</button>
-        <button id="rock" type="button" class="choice">바위</button>
-        <button id="paper" type="button" class="choice">보</button>
+        <button id="scissors" type="button" class="btn choice">✌️ 가위</button>
+        <button id="rock" type="button" class="btn choice">✊ 바위</button>
+        <button id="paper" type="button" class="btn choice">✋ 보</button>
       </div>
 
       <div class="actions">
-        <button id="next" type="button">다음 라운드</button>
-        <button id="restart" type="button">재시작</button>
+        <button id="next" type="button" class="btn">다음 라운드</button>
+        <button id="restart" type="button" class="btn btn-pink">재시작</button>
       </div>
       <section id="save-box" class="save-box" hidden>
         <label>별명 <input id="nickname" type="text" maxlength="20" autocomplete="off"></label>
@@ -63,6 +63,7 @@
         <p id="save-status" aria-live="polite"></p>
       </section>
     </section>
+    </div>
   </main>
   <script type="module">
     import { mountSaveBox } from "../../lib/save-box.js";

@@ -5,38 +5,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>아케이드 오락실</title>
+  <link rel="stylesheet" href="theme/theme.css">
   <link rel="stylesheet" href="arcade.css">
 </head>
 
 <body>
   <header>
-    <h1>아케이드 오락실</h1>
-    <p>게임을 선택하세요.</p>
-    <p><a href="ranking.html">🏆 게임별 TOP 5 랭킹 보기</a> · <a href="lobby.html">💬 실시간 대기방</a></p>
+    <h1 class="pixel-title">아케이드 오락실</h1>
+    <p class="tagline">INSERT COIN &amp; PRESS START!</p>
+    <p class="subtitle on-blue">게임을 골라 주세요.</p>
   </header>
+
   <main class="games">
-    <a class="tile tile-rps" href="games/rps/index.html">
-      <span class="icon" aria-hidden="true">✊</span>
+    <a class="tile console tile-rps" href="games/rps/index.html">
+      <span class="screen tile-screen" aria-hidden="true">✊</span>
       <h2>가위바위보</h2>
-      <p>컴퓨터와 대결</p>
-      <p class="tags">5라운드 · 버튼 조작</p>
-      <span class="play">플레이 <span aria-hidden="true">→</span></span>
+      <p>컴퓨터와 5라운드 대결</p>
+      <p class="tags">버튼 조작 · 이긴 횟수 랭킹</p>
+      <span class="play">▶ PLAY</span>
     </a>
-    <a class="tile tile-tetris" href="games/tetris/index.html">
-      <span class="icon" aria-hidden="true">🧱</span>
+    <a class="tile console tile-tetris" href="games/tetris/index.html">
+      <span class="screen tile-screen" aria-hidden="true">🧱</span>
       <h2>테트리스</h2>
       <p>블록 퍼즐</p>
-      <p class="tags">방향키 · 터치 버튼</p>
-      <span class="play">플레이 <span aria-hidden="true">→</span></span>
+      <p class="tags">방향키 · 터치 버튼 · 점수 랭킹</p>
+      <span class="play">▶ PLAY</span>
     </a>
-    <a class="tile tile-blackjack" href="games/blackjack/index.html">
-      <span class="icon" aria-hidden="true">🃏</span>
+    <a class="tile console tile-blackjack" href="games/blackjack/index.html">
+      <span class="screen tile-screen" aria-hidden="true">🃏</span>
       <h2>카드 21</h2>
       <p>교육용 블랙잭</p>
-      <p class="tags">Hit · Stand · 베팅 없음</p>
-      <span class="play">플레이 <span aria-hidden="true">→</span></span>
+      <p class="tags">Hit · Stand · 연승 랭킹</p>
+      <span class="play">▶ PLAY</span>
     </a>
   </main>
+
+  <nav class="home-links" aria-label="오락실 메뉴">
+    <a class="btn" href="ranking.html">🏆 TOP 5 랭킹</a>
+    <a class="btn btn-pink" href="lobby.html">💬 실시간 대기방</a>
+  </nav>
 </body>
 
 </html>
