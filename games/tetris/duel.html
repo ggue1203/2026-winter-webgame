@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>블록 릴레이 2인 대전 · 아케이드 오락실</title>
+  <link rel="stylesheet" href="../../theme/theme.css">
+  <link rel="stylesheet" href="../../lib/rooms.css">
+  <link rel="stylesheet" href="duel.css">
+</head>
+<body>
+  <div class="lobby">
+    <nav aria-label="공통 메뉴">
+      <a class="home-chip" href="../../index.html">← 오락실 홈</a>
+      <a class="home-chip" href="index.html">1인용 테트리스</a>
+      <a class="home-chip" href="../../lobby.html">채팅방</a>
+    </nav>
+    <header class="page-head">
+      <h1 class="pixel-title pixel-title-sm">블록 릴레이 2인 대전</h1>
+      <p class="on-blue">90초 동안 가로줄을 더 많이 지우면 이겨요. 공개 실습방이니 실제 이름이나 연락처는 쓰지 마세요.</p>
+    </header>
+    <p id="status" role="status" tabindex="-1">방을 만들거나 코드로 입장하세요</p>
+    <main>
+      <!-- 입장 전 -->
+      <section id="entry" class="panel" aria-label="대전방 입장">
+        <label>별명 <input id="name" class="field" maxlength="20" placeholder="학생A" autocomplete="off"></label>
+        <div class="entry-forms">
+          <form id="create-form" novalidate>
+            <p>방을 만들면 8자리 코드가 나와요. 친구에게 코드를 알려 주세요.</p>
+            <button id="create" class="btn btn-pink">1P 방 만들기</button>
+          </form>
+          <form id="join-form" novalidate>
+            <label>방 코드 <input id="code" class="field" maxlength="8" placeholder="8자리" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+            <button id="join" class="btn">2P 입장</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 입장 후 -->
+      <section id="duel" class="console" aria-label="대전" hidden>
+        <p id="room-code" class="console-label"></p>
+        <div class="screen">
+          <div class="boards">
+            <article class="mine">
+              <h2 id="my-name">나</h2>
+              <canvas id="mine" width="192" height="336" role="img" aria-label="내 블록 보드"></canvas>
+              <p id="my-score">점수 0</p>
+            </article>
+            <article>
+              <h2 id="their-name">상대</h2>
+              <canvas id="other" width="192" height="336" role="img" aria-label="상대 블록 보드"></canvas>
+              <p id="their-score">점수 0</p>
+            </article>
+          </div>
+          <p id="result" role="status"></p>
+        </div>
+        <div class="controls" role="group" aria-label="내 블록 조작">
+          <button class="btn" type="button" data-move="left" disabled>왼쪽</button>
+          <button class="btn" type="button" data-move="turn" disabled>회전</button>
+          <button class="btn" type="button" data-move="right" disabled>오른쪽</button>
+          <button class="btn" type="button" data-move="down" disabled>아래로</button>
+          <button class="btn" type="button" data-move="drop" disabled>바로 내리기</button>
+        </div>
+        <div class="room-buttons">
+          <button id="ready" class="btn btn-pink" type="button" disabled>준비</button>
+          <button id="leave" class="btn btn-ghost" type="button">퇴장</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="duel.js"></script>
+</body>
+</html>

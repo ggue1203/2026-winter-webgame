@@ -1,0 +1,78 @@
+/* 51장: 블록 릴레이 2인 대전 (입장 화면과 상태 문구 디자인은 lib/rooms.css) */
+
+.entry-forms p {
+  margin: 0;
+}
+.boards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.boards article {
+  min-width: 0;
+  padding: 10px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  background: #1e293b;
+  text-align: center;
+}
+/* 내 보드: 색과 함께 이름 옆 "(나)" 글자로도 알 수 있다 */
+.boards .mine {
+  border-color: var(--mint);
+}
+.boards h2 {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.boards canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border: 2px solid #334155;
+  background: #172033;
+}
+.boards p {
+  margin: 8px 0 0;
+  font-family: var(--font-pixel);
+}
+#result {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  text-align: center;
+}
+/* 조작 버튼: [왼쪽][회전][오른쪽] / [아래로][바로 내리기] */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  max-width: 460px;
+  margin: 16px auto;
+}
+.controls .btn {
+  grid-column: span 2;
+  padding: 10px 6px;
+}
+.controls [data-move="down"],
+.controls [data-move="drop"] {
+  grid-column: span 3;
+}
+.room-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.room-buttons .btn {
+  min-width: 110px;
+}
+
+@media (max-width: 600px) {
+  .boards {
+    gap: 8px;
+  }
+  .boards article {
+    padding: 6px;
+  }
+}
