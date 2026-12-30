@@ -1,91 +1,9 @@
-/* 49장: 실시간 채팅방 (theme/theme.css 다음에 불러온다) */
+/* 49장: 실시간 채팅방 (공통 방 목록 디자인은 lib/rooms.css) */
 
-.lobby {
-  max-width: 760px;
-  margin: 0 auto;
-}
-.page-head {
-  text-align: center;
-}
-.lobby h2 {
-  margin: 0;
-  font-size: 18px;
-}
-.lobby label {
-  display: block;
-}
-.lobby label .field {
-  margin-top: 4px;
-}
-
-/* 상태 문구: 목록 아래쪽에서 버튼을 눌러도 보이게 위에 붙어 다닌다 */
-#status {
-  position: sticky;
-  top: 8px;
-  z-index: 1;
-  margin: 0 0 16px;
-  padding: 8px 14px;
-  border: 3px solid var(--ink);
-  border-radius: 10px;
-  background: #0f172a;
-  color: var(--yellow);
-  font-weight: bold;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-
-/* 입장 전 */
-.entry-forms {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin: 16px 0 20px;
-}
-.entry-forms form {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  min-width: 0;
-  padding: 14px;
-  border: 2px dashed var(--ink);
-  border-radius: 12px;
-}
 .create-fields {
   display: grid;
   grid-template-columns: 1fr 76px;
   gap: 10px;
-}
-.list-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-#room-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-#room-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 0;
-  border-top: 2px dashed var(--cream-dark);
-}
-.room-label {
-  min-width: 0;
-}
-.room-name,
-.room-count {
-  display: block;
-  overflow-wrap: anywhere;
-}
-.room-name {
-  font-weight: bold;
 }
 
 /* 입장 후 */
@@ -143,10 +61,6 @@
 }
 
 @media (max-width: 600px) {
-  .panel {
-    padding: 14px;
-  }
-  .entry-forms,
   .layout {
     grid-template-columns: 1fr;
   }

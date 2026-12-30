@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>가위바위보 2인 대전 · 아케이드 오락실</title>
+  <link rel="stylesheet" href="../../theme/theme.css">
+  <link rel="stylesheet" href="../../lib/rooms.css">
+  <link rel="stylesheet" href="multi.css">
+</head>
+<body>
+  <div class="lobby">
+    <nav aria-label="공통 메뉴">
+      <a class="home-chip" href="../../index.html">← 오락실 홈</a>
+      <a class="home-chip" href="index.html">1인용 게임</a>
+      <a class="home-chip" href="../../lobby.html">채팅방</a>
+    </nav>
+    <header class="page-head">
+      <h1 class="pixel-title pixel-title-sm">가위바위보 2인 대전</h1>
+      <p class="on-blue">방을 만들면 1P, 들어가면 2P예요. 공개 실습방이니 실제 이름이나 연락처는 쓰지 마세요.</p>
+    </header>
+    <p id="status" role="status" tabindex="-1">방을 만들거나 입장하세요</p>
+    <main>
+      <!-- 입장 전: 방 만들기·코드 입장·목록 -->
+      <section id="entry" class="panel" aria-label="대전방 입장">
+        <label>별명 <input id="name" class="field" maxlength="20" placeholder="학생A" autocomplete="off"></label>
+        <div class="entry-forms">
+          <form id="create-form" novalidate>
+            <label>방 이름 <input id="room-title" class="field" maxlength="30" placeholder="가위바위보 대전" autocomplete="off"></label>
+            <button id="create" class="btn btn-pink">새 방 만들기 (1P)</button>
+          </form>
+          <form id="join-form" novalidate>
+            <label>방 코드 <input id="room" class="field" maxlength="8" placeholder="8자리" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+            <button id="join" class="btn">코드로 입장 (2P)</button>
+          </form>
+        </div>
+        <div class="list-head">
+          <h2>대전방 목록</h2>
+          <button id="room-refresh" class="btn btn-ghost" type="button">새로고침</button>
+        </div>
+        <p id="room-list-status" role="status"></p>
+        <ul id="room-list"></ul>
+      </section>
+
+      <!-- 입장 후: 대전 -->
+      <section id="match" class="console" aria-label="대전" hidden>
+        <p id="round" class="console-label">라운드 1 / 5</p>
+        <div class="screen">
+          <div class="score">
+            <article id="card1">
+              <h2 id="p1">1P</h2>
+              <strong id="s1">0</strong>
+              <p id="state1"></p>
+            </article>
+            <article id="card2">
+              <h2 id="p2">2P</h2>
+              <strong id="s2">0</strong>
+              <p id="state2"></p>
+            </article>
+          </div>
+          <p id="result" role="status"></p>
+          <ol id="history" aria-label="라운드 결과"></ol>
+        </div>
+        <div class="choices" role="group" aria-label="나의 선택">
+          <button class="btn" type="button" data-choice="scissors" disabled>✌️ 가위</button>
+          <button class="btn" type="button" data-choice="rock" disabled>✊ 바위</button>
+          <button class="btn" type="button" data-choice="paper" disabled>✋ 보</button>
+        </div>
+        <div class="list-head">
+          <p id="code"></p>
+          <button id="leave" class="btn btn-ghost" type="button">퇴장</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="multi.js"></script>
+</body>
+</html>

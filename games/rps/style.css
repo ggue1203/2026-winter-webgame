@@ -6,6 +6,11 @@
   margin-left: auto;
   margin-right: auto;
 }
+.top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 #round {
   margin: 0 0 8px;
   font-family: var(--font-pixel);
