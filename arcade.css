@@ -18,8 +18,19 @@ header {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
   gap: 10px;
   margin-bottom: 12px;
+}
+.member-links button {
+  cursor: pointer;
+}
+#member-status {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+#member-status:empty {
+  display: none;
 }
 
 /* 게임 카드: 작은 게임기 모양, 화면 폭에 맞춰 자동 줄바꿈 */

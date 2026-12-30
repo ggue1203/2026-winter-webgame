@@ -15,8 +15,11 @@
     <p class="tagline">INSERT COIN &amp; PRESS START!</p>
     <p class="subtitle on-blue">게임을 골라 주세요.</p>
     <nav class="member-links" aria-label="회원 메뉴">
-      <a class="home-chip" href="auth/login.html">로그인</a>
-      <a class="home-chip" href="auth/signup.html">회원가입</a>
+      <span id="member-status" class="on-blue" role="status" tabindex="-1"></span>
+      <a id="login-link" class="home-chip" href="auth/login.html">로그인</a>
+      <a id="signup-link" class="home-chip" href="auth/signup.html">회원가입</a>
+      <a id="profile-link" class="home-chip" href="auth/profile.html" hidden>마이페이지</a>
+      <button id="logout-button" class="home-chip" type="button" hidden>로그아웃</button>
     </nav>
   </header>
 
@@ -46,10 +49,11 @@
 
   <nav class="home-links" aria-label="오락실 메뉴">
     <a class="btn" href="ranking.html">🏆 TOP 5 랭킹</a>
-    <a class="btn btn-pink" href="lobby.html">💬 실시간 채팅방</a>
-    <a class="btn btn-pink" href="games/rps/multi.html">✊ 가위바위보 2인 대전</a>
-    <a class="btn btn-pink" href="games/tetris/duel.html">🧱 블록 릴레이 2인 대전</a>
+    <a class="btn btn-pink" href="lobby.html" data-next="chat">💬 실시간 채팅방</a>
+    <a class="btn btn-pink" href="games/rps/multi.html" data-next="rps">✊ 가위바위보 2인 대전</a>
+    <a class="btn btn-pink" href="games/tetris/duel.html" data-next="tetris">🧱 블록 릴레이 2인 대전</a>
   </nav>
+  <script type="module" src="lib/member-nav.js"></script>
 </body>
 
 </html>
