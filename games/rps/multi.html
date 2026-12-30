@@ -17,13 +17,13 @@
     </nav>
     <header class="page-head">
       <h1 class="pixel-title pixel-title-sm">가위바위보 2인 대전</h1>
-      <p class="on-blue">방을 만들면 1P, 들어가면 2P예요. 공개 실습방이니 실제 이름이나 연락처는 쓰지 마세요.</p>
+      <p class="on-blue">방을 만들면 1P, 들어가면 2P예요. 회원이면 누구나 들어올 수 있으니 실제 이름이나 연락처는 쓰지 마세요.</p>
     </header>
-    <p id="status" role="status" tabindex="-1">방을 만들거나 입장하세요</p>
+    <p id="status" role="status" tabindex="-1">회원 확인 중…</p>
     <main>
       <!-- 입장 전: 방 만들기·코드 입장·목록 -->
-      <section id="entry" class="panel" aria-label="대전방 입장">
-        <label>별명 <input id="name" class="field" maxlength="20" placeholder="학생A" autocomplete="off"></label>
+      <section id="entry" class="panel" aria-label="대전방 입장" hidden>
+        <p class="my-name"><strong id="name"></strong> 님으로 입장해요. <a href="../../auth/profile.html">이름 바꾸기</a></p>
         <div class="entry-forms">
           <form id="create-form" novalidate>
             <label>방 이름 <input id="room-title" class="field" maxlength="30" placeholder="가위바위보 대전" autocomplete="off"></label>

@@ -17,13 +17,13 @@
     </nav>
     <header class="page-head">
       <h1 class="pixel-title pixel-title-sm">블록 릴레이 2인 대전</h1>
-      <p class="on-blue">90초 동안 가로줄을 더 많이 지우면 이겨요. 3줄마다 상대에게 방해 줄을 보내요. 공개 실습방이니 실제 이름이나 연락처는 쓰지 마세요.</p>
+      <p class="on-blue">90초 동안 가로줄을 더 많이 지우면 이겨요. 3줄마다 상대에게 방해 줄을 보내요. 회원이면 누구나 들어올 수 있으니 실제 이름이나 연락처는 쓰지 마세요.</p>
     </header>
-    <p id="status" role="status" tabindex="-1">방을 만들거나 코드로 입장하세요</p>
+    <p id="status" role="status" tabindex="-1">회원 확인 중…</p>
     <main>
       <!-- 입장 전 -->
-      <section id="entry" class="panel" aria-label="대전방 입장">
-        <label>별명 <input id="name" class="field" maxlength="20" placeholder="학생A" autocomplete="off"></label>
+      <section id="entry" class="panel" aria-label="대전방 입장" hidden>
+        <p class="my-name"><strong id="name"></strong> 님으로 입장해요. <a href="../../auth/profile.html">이름 바꾸기</a></p>
         <div class="entry-forms">
           <form id="create-form" novalidate>
             <p>방을 만들면 8자리 코드가 나와요. 친구에게 코드를 알려 주세요.</p>

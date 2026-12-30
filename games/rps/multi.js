@@ -1,8 +1,10 @@
 // 50장: 가위바위보 2인 대전 (방마다 채널이 달라서 여러 경기가 동시에 진행된다)
+// 66장: 회원 전용. 이름은 회원 이름을 쓰고, 그 방에 자리가 있는 회원만 비공개 채널에 접속한다.
 // DB는 방과 자리, Presence는 참가자, Broadcast는 라운드 상태를 맡는다.
 // 선택은 해시(확정값)를 먼저 보내고, 둘 다 확정한 뒤에 실제 선택을 공개한다.
 import { supabase } from "../../lib/supabase.js";
 import { reserve, directory } from "../../lib/rooms.js";
+import { requireMember } from "../../lib/auth.js";
 
 const LABEL = { scissors: "✌️ 가위", rock: "✊ 바위", paper: "✋ 보" };
 const BEATS = { scissors: "paper", rock: "scissors", paper: "rock" }; // 왼쪽이 오른쪽을 이긴다
@@ -14,6 +16,8 @@ const $ = (id) => document.getElementById(id);
 const choiceButtons = [...document.querySelectorAll("[data-choice]")];
 let match = null; // 지금 들어가 있는 경기 하나의 모든 상태
 let busy = false; // 입장·퇴장 처리 중
+let myName = ""; // 회원 이름
+let listing = null; // 회원 확인이 끝난 뒤에 만든다
 let lastButton = null; // 키보드로 이어서 고를 수 있게 마지막에 누른 버튼
 
 // ===== 판정과 확정값 =====
@@ -70,7 +74,7 @@ function render() {
     $("match").hidden = !inMatch;
     $("status").focus(); // 누른 버튼이 사라지므로 포커스를 상태 문구로 옮긴다
   }
-  for (const id of ["name", "room-title", "create", "room", "join"]) $(id).disabled = busy;
+  for (const id of ["room-title", "create", "room", "join"]) $(id).disabled = busy;
   $("leave").disabled = busy;
 }
 
@@ -282,9 +286,7 @@ async function start(create, code = "") {
     showStatus("localhost 또는 HTTPS 주소로 열어 주세요");
     return;
   }
-  const name = $("name").value.trim();
   const title = $("room-title").value.trim();
-  if (!name) return reject("name", "별명을 먼저 입력하세요");
   if (create && !title) return reject("room-title", "방 이름을 입력하세요");
   if (!create && !/^[0-9a-f]{8}$/.test(code)) return reject("room", "방 코드 8자리를 확인하세요 (숫자와 a~f)");
 
@@ -304,9 +306,9 @@ async function start(create, code = "") {
   busy = false;
   const m = {
     seat,
-    name,
+    name: myName,
     id: crypto.randomUUID(),
-    role: create ? 1 : 2,
+    role: seat.role, // 서버가 정한 자리: 1은 방장, 2는 상대
     opponent: "", // 1P가 지정한 2P의 id
     peer: null, // 상대 { id, name }
     channel: null,
@@ -338,7 +340,7 @@ async function start(create, code = "") {
 function connect(m) {
   m.seat.keepAlive((e) => abort(m, e.message));
   m.channel = supabase.channel("rps:" + m.seat.code, {
-    config: { presence: { key: m.id }, broadcast: { self: false, ack: false } },
+    config: { private: true, presence: { key: m.id }, broadcast: { self: false, ack: false } },
   });
   m.channel
     .on("presence", { event: "sync" }, () => enqueue(m, () => update(m)))
@@ -404,5 +406,14 @@ $("join-form").addEventListener("submit", (e) => {
 });
 $("leave").addEventListener("click", leave);
 
-const listing = directory("rps", (code) => start(false, code), () => busy || !!match);
-render();
+requireMember("rps").then(
+  ({ profile }) => {
+    myName = profile.display_name;
+    $("name").textContent = myName;
+    $("entry").hidden = false;
+    showStatus("방을 만들거나 입장하세요");
+    render();
+    listing = directory("rps", (code) => start(false, code), () => busy || !!match);
+  },
+  (error) => showStatus(error.message)
+);

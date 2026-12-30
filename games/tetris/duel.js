@@ -1,4 +1,7 @@
 // 52·53장: 블록 릴레이 2인 대전. 방(room.js)과 게임 엔진(block-engine.js)을 화면에 연결한다
+// 66장: 회원 전용. 방 코드는 서버가 정하고, 이름은 회원 이름을 쓴다
+import { requireMember } from "../../lib/auth.js";
+import { reserve } from "../../lib/rooms.js";
 import { openRoom } from "./room.js";
 import { makeGame, draw, empty, W, H } from "./block-engine.js";
 
@@ -16,7 +19,8 @@ const moveButtons = [...document.querySelectorAll("[data-move]")];
 const KEYS = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "turn", ArrowDown: "down", " ": "drop" };
 
 let room = null; // 지금 들어가 있는 방
-let busy = false; // 퇴장 처리 중
+let busy = false; // 입장·퇴장 처리 중
+let myName = ""; // 회원 이름
 let myRole = 1;
 let info = null; // room.js가 알려 준 두 사람의 상태
 let notice = ""; // 상대가 없거나 방이 닫혔을 때의 안내
@@ -93,7 +97,7 @@ function render() {
     $("duel").hidden = !inRoom;
     $("status").focus(); // 누른 버튼이 사라지므로 포커스를 상태 문구로 옮긴다
   }
-  $("leave").disabled = busy;
+  for (const id of ["create", "code", "join", "leave"]) $(id).disabled = busy;
   if (!inRoom || busy) return;
 
   const mine = play?.game.snapshot();
@@ -156,7 +160,7 @@ function tick() {
   render();
 }
 
-// 공개 채널이라 누구나 보낼 수 있으므로 모양이 맞는 것만 받는다
+// 상대가 고친 값을 보낼 수도 있으므로 모양이 맞는 것만 받는다
 function valid(p) {
   return (
     Number.isInteger(p.seq) &&
@@ -206,26 +210,35 @@ function reset() {
   play = null;
 }
 
-function enter(role) {
+async function enter(create) {
   if (room || busy) return;
   if (!window.isSecureContext) {
     setText("status", "localhost 또는 HTTPS 주소로 열어 주세요");
     return;
   }
-  const name = $("name").value.trim();
-  const code =
-    role === 1 ? crypto.randomUUID().replaceAll("-", "").slice(0, 8) : $("code").value.trim().toLowerCase();
-  if (!name) return reject("name", "별명을 먼저 입력하세요");
-  if (!/^[0-9a-f]{8}$/.test(code)) return reject("code", "방 코드 8자리를 확인하세요 (숫자와 a~f)");
+  const code = create ? "" : $("code").value.trim().toLowerCase();
+  if (!create && !/^[0-9a-f]{8}$/.test(code)) return reject("code", "방 코드 8자리를 확인하세요 (숫자와 a~f)");
 
+  busy = true;
+  setText("status", create ? "방 만드는 중…" : "입장 중…");
+  render();
+  let seat;
+  try {
+    seat = await reserve("block", { create, code, title: "블록 릴레이 대전" });
+  } catch (e) {
+    busy = false;
+    render();
+    setText("status", `${create ? "방 만들기" : "입장"} 실패: ${e.message}`);
+    return;
+  }
+  busy = false;
   reset();
-  myRole = role;
-  $("room-code").textContent = `방 코드 ${code}`;
-  $("my-name").textContent = `${role}P · ${name} (나)`;
+  myRole = seat.role;
+  $("room-code").textContent = `방 코드 ${seat.code}`;
+  $("my-name").textContent = `${myRole}P · ${myName} (나)`;
   room = openRoom({
-    role,
-    code,
-    name,
+    seat,
+    name: myName,
     onStatus(text, isClosed) {
       notice = text;
       info = null;
@@ -240,7 +253,7 @@ function enter(role) {
     },
     onStart(match, startAt) {
       // 방 코드와 경기 번호로 씨앗을 만들어, 방과 경기마다 블록 순서가 달라진다
-      play = newPlay(parseInt(code, 16) + match, startAt);
+      play = newPlay(parseInt(seat.code, 16) + match, startAt);
       clearInterval(timer);
       timer = setInterval(tick, 50);
       $("mine").focus({ preventScroll: true }); // 바로 키보드로 조작할 수 있게
@@ -268,11 +281,11 @@ async function leave() {
 // ===== 조작 =====
 $("create-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  enter(1);
+  enter(true);
 });
 $("join-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  enter(2);
+  enter(false);
 });
 $("ready").addEventListener("click", () => {
   $("ready").disabled = true;
@@ -291,4 +304,14 @@ document.addEventListener("keydown", (e) => {
   if (e.repeat && (kind === "drop" || kind === "turn")) return; // 누르고 있어도 한 번만
   change(kind);
 });
-render();
+
+requireMember("tetris").then(
+  ({ profile }) => {
+    myName = profile.display_name;
+    $("name").textContent = myName;
+    $("entry").hidden = false;
+    setText("status", "방을 만들거나 코드로 입장하세요");
+    render();
+  },
+  (error) => setText("status", error.message)
+);

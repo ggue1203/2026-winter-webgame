@@ -17,13 +17,13 @@
     </nav>
     <header class="page-head">
       <h1 class="pixel-title pixel-title-sm">실시간 채팅방</h1>
-      <p class="on-blue">방을 고르거나 새로 만들어 이야기해요. 공개 실습방이라 누구나 들어올 수 있으니 실제 이름이나 연락처는 쓰지 마세요. 대화는 저장되지 않아요.</p>
+      <p class="on-blue">방을 고르거나 새로 만들어 이야기해요. 회원이면 누구나 들어올 수 있으니 실제 이름이나 연락처는 쓰지 마세요. 대화는 저장되지 않아요.</p>
     </header>
-    <p id="status" role="status" tabindex="-1">입장 전</p>
+    <p id="status" role="status" tabindex="-1">회원 확인 중…</p>
     <main>
       <!-- 입장 전: 방 만들기·코드 입장·목록 -->
-      <section id="entry" class="panel" aria-label="채팅방 입장">
-        <label>별명 <input id="nickname" class="field" maxlength="20" placeholder="학생A" autocomplete="off"></label>
+      <section id="entry" class="panel" aria-label="채팅방 입장" hidden>
+        <p class="my-name"><strong id="nickname"></strong> 님으로 입장해요. <a href="auth/profile.html">이름 바꾸기</a></p>
         <div class="entry-forms">
           <form id="create-form" novalidate>
             <div class="create-fields">

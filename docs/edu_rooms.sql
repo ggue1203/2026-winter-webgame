@@ -1,6 +1,7 @@
 -- 49장: 방 관리 테이블과 함수 (교재 3-1)
 -- Supabase → SQL Editor → New query에 전체를 붙여 넣고 Run을 누른다. 한 번만 실행하면 된다.
 -- 기존 scores 테이블과 정책은 건드리지 않는다.
+-- 66장(docs/member-rooms.sql)을 실행한 뒤에는 다시 실행하지 않는다. 비회원 권한이 다시 열린다.
 begin;
 
 create table if not exists public.edu_rooms (

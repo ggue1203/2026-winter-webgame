@@ -1,7 +1,7 @@
 // 51장: 블록 릴레이 2인 대전의 방·준비·통신 (화면은 duel.js가 맡는다)
-// 방 목록과 DB는 쓰지 않는다. 누가 방에 있는지는 Presence로 알고, 준비·시작·종료와 보드는 Broadcast로 바로 알린다.
+// 자리는 DB가 정하고(66장, lib/rooms.js), 지금 연결돼 있는지는 Presence로 알고, 준비·시작·종료와 보드는 Broadcast로 바로 알린다.
 // Presence는 30초에 6번째 호출하면 서버가 채널을 닫으므로 횟수를 제한하고, 놓친 Broadcast를 메우는 데 쓴다.
-// 공개 채널이라 정원 2명은 이 코드의 규칙일 뿐, 인증이나 보안 장치가 아니다.
+// 비공개 채널이라 그 방에 자리가 있는 회원만 접속할 수 있다. 보드와 점수는 각자 계산해 보내므로 조작까지 막지는 못한다.
 import { supabase } from "../../lib/supabase.js";
 
 const START_DELAY = 3000; // 둘 다 준비한 뒤 시작까지
@@ -13,12 +13,13 @@ function safeName(value) {
   return typeof value === "string" && value.trim() ? value.slice(0, 20) : "익명";
 }
 
-// role: 1(방장) 또는 2
+// seat: 예약한 자리 { code, role, keepAlive, leave }. role은 1(방장) 또는 2
 // onStatus(문구, 끝났는지)  안내할 말이 있을 때. 두 번째 값이 true면 이 방은 더 쓸 수 없다
 // onInfo(정보)              두 사람이 연결돼 있고 상태가 바뀔 때
 // onStart(경기 번호, 시각)  둘 다 준비해서 경기가 시작될 때. 시각은 이 기기의 시계 기준
 // onSnapshot(상태)          상대가 보낸 보드를 받을 때 (52장)
-export function openRoom({ role, code, name, onStatus, onInfo, onStart, onSnapshot }) {
+export function openRoom({ seat, name, onStatus, onInfo, onStart, onSnapshot }) {
+  const { role } = seat;
   // 상대와 공유하는 내 정보
   const me = {
     id: crypto.randomUUID(),
@@ -41,15 +42,15 @@ export function openRoom({ role, code, name, onStatus, onInfo, onStart, onSnapsh
   let closing = null;
   let queue = Promise.resolve();
 
-  const channel = supabase.channel("block-relay:" + code, {
-    config: { presence: { key: me.id }, broadcast: { self: false, ack: false } },
+  const channel = supabase.channel("block-relay:" + seat.code, {
+    config: { private: true, presence: { key: me.id }, broadcast: { self: false, ack: false } },
   });
 
   function close() {
     active = false;
     clearTimeout(searchTimer);
     clearTimeout(trackTimer);
-    closing ??= supabase.removeChannel(channel);
+    closing ??= Promise.allSettled([supabase.removeChannel(channel), seat.leave()]);
     return closing;
   }
 
@@ -170,6 +171,7 @@ export function openRoom({ role, code, name, onStatus, onInfo, onStart, onSnapsh
     return searchTimer ? "방을 찾는 중…" : "방을 찾지 못했어요. 방 코드를 확인하세요";
   }
 
+  seat.keepAlive((e) => fail(e.message));
   channel
     .on("presence", { event: "sync" }, () => run(sync))
     .on("broadcast", { event: "state" }, ({ payload }) =>

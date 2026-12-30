@@ -1,7 +1,9 @@
 // 49장: 실시간 채팅방 (방 목록·정원·접속자·채팅)
+// 66장: 회원 전용. 이름은 회원 이름을 쓰고, 그 방에 자리가 있는 회원만 비공개 채널에 접속한다.
 // DB는 방과 자리만, Presence는 실제 접속자, Broadcast는 대화를 맡는다. 대화는 저장하지 않는다.
 import { supabase } from "./lib/supabase.js";
 import { reserve, directory } from "./lib/rooms.js";
+import { requireMember } from "./lib/auth.js";
 
 const SEND_GAP = 3000; // 메시지 전송 간격
 const MAX_LINES = 100; // 화면에 남겨 두는 대화 수
@@ -14,6 +16,8 @@ let connected = false; // 메시지를 주고받을 수 있는 상태
 let sending = false;
 let lastSent = 0;
 let nickname = "";
+let memberId = "";
+let listing = null; // 회원 확인이 끝난 뒤에 만든다
 
 function showStatus(text) {
   $("status").textContent = text;
@@ -27,7 +31,7 @@ function render() {
     $("chat-room").hidden = !inRoom;
     $("status").focus(); // 누른 버튼이 사라지므로 포커스를 상태 문구로 옮긴다
   }
-  for (const id of ["nickname", "room-title", "capacity", "create", "room", "join"]) $(id).disabled = busy;
+  for (const id of ["room-title", "capacity", "create", "room", "join"]) $(id).disabled = busy;
   $("leave").disabled = busy;
   $("message").disabled = !connected;
   $("send").disabled = !connected || sending;
@@ -98,10 +102,8 @@ async function start(create, code = "") {
     showStatus("localhost 또는 HTTPS 주소로 열어 주세요");
     return;
   }
-  const name = $("nickname").value.trim();
   const title = $("room-title").value.trim();
   const capacity = Number($("capacity").value);
-  if (!name) return reject("nickname", "별명을 먼저 입력하세요");
   if (create) {
     if (!title) return reject("room-title", "방 이름을 입력하세요");
     if (!Number.isInteger(capacity) || capacity < 2 || capacity > 20) {
@@ -111,7 +113,6 @@ async function start(create, code = "") {
     return reject("room", "방 코드 8자리를 확인하세요 (숫자와 a~f)");
   }
 
-  nickname = name;
   busy = true;
   showStatus(create ? "방 만드는 중…" : "입장 중…");
   render();
@@ -139,7 +140,8 @@ function connect() {
   seat.keepAlive((e) => leave(`${e.message} — 다시 입장하세요`));
   const c = supabase.channel("arcade:" + seat.code, {
     config: {
-      presence: { key: crypto.randomUUID() },
+      private: true, // docs/member-rooms.sql의 정책이 자리가 있는 회원인지 확인한다
+      presence: { key: memberId },
       broadcast: { self: true, ack: true }, // 내 메시지도 되돌려 받고, 서버가 받았는지 확인한다
     },
   });
@@ -147,7 +149,8 @@ function connect() {
   let entered = false; // 이 채널에 한 번이라도 연결됐는지
 
   c.on("presence", { event: "sync" }, () => {
-    if (channel === c) showMembers(Object.values(c.presenceState()).flat());
+    // 같은 회원이 여러 탭으로 들어와도 한 명으로 센다
+    if (channel === c) showMembers(Object.values(c.presenceState()).map(([first]) => first));
   })
     .on("broadcast", { event: "chat" }, ({ payload }) => {
       if (channel !== c || !connected || typeof payload?.text !== "string") return;
@@ -223,5 +226,15 @@ $("chat-form").addEventListener("submit", (e) => {
 $("ready").addEventListener("click", () => send("ready"));
 $("leave").addEventListener("click", () => leave());
 
-const listing = directory("chat", (code) => start(false, code), () => busy || !!seat);
-render();
+requireMember("chat").then(
+  ({ user, profile }) => {
+    memberId = user.id;
+    nickname = profile.display_name;
+    $("nickname").textContent = nickname;
+    $("entry").hidden = false;
+    showStatus("입장 전");
+    render();
+    listing = directory("chat", (code) => start(false, code), () => busy || !!seat);
+  },
+  (error) => showStatus(error.message)
+);

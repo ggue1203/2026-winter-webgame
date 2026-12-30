@@ -40,6 +40,17 @@
   overflow-wrap: anywhere;
 }
 
+.my-name {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.my-name a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+}
+
 /* 방 만들기·코드 입장 */
 .entry-forms {
   display: grid;
