@@ -17,7 +17,7 @@
     </nav>
     <header class="page-head">
       <h1 class="pixel-title pixel-title-sm">블록 릴레이 2인 대전</h1>
-      <p class="on-blue">90초 동안 가로줄을 더 많이 지우면 이겨요. 공개 실습방이니 실제 이름이나 연락처는 쓰지 마세요.</p>
+      <p class="on-blue">90초 동안 가로줄을 더 많이 지우면 이겨요. 3줄마다 상대에게 방해 줄을 보내요. 공개 실습방이니 실제 이름이나 연락처는 쓰지 마세요.</p>
     </header>
     <p id="status" role="status" tabindex="-1">방을 만들거나 코드로 입장하세요</p>
     <main>
@@ -45,11 +45,13 @@
               <h2 id="my-name">나</h2>
               <canvas id="mine" tabindex="-1" width="192" height="336" role="img" aria-label="내 블록 보드"></canvas>
               <p id="my-score">점수 0 / 0줄</p>
+              <p id="my-pending" class="pending">대기 방해 0줄</p>
             </article>
             <article>
               <h2 id="their-name">상대</h2>
               <canvas id="other" width="192" height="336" role="img" aria-label="상대 블록 보드"></canvas>
               <p id="their-score">점수 0 / 0줄</p>
+              <p id="their-pending" class="pending">대기 방해 0줄</p>
             </article>
           </div>
           <p id="result"></p>

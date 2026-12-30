@@ -1,10 +1,9 @@
-// 52장: 블록 릴레이 2인 대전. 방(room.js)과 게임 엔진(block-engine.js)을 화면에 연결한다
+// 52·53장: 블록 릴레이 2인 대전. 방(room.js)과 게임 엔진(block-engine.js)을 화면에 연결한다
 import { openRoom } from "./room.js";
 import { makeGame, draw, empty, W, H } from "./block-engine.js";
 
-// 53장에서 true로 바꾼다
-const ATTACK = false; // 3줄마다 상대에게 방해 줄 보내기
-const REMATCH = false; // 같은 방에서 재대결
+const ATTACK = true; // 3줄마다 상대에게 방해 줄 보내기
+const REMATCH = true; // 같은 방에서 재대결
 
 const PLAY_TIME = 90_000;
 const FALL_EVERY = 600; // 한 칸 내려오는 간격
@@ -61,7 +60,8 @@ function statusText() {
   if (play && !REMATCH) return `${play.result || "결과를 확인하는 중…"} 다시 하려면 퇴장 후 새 방을 만드세요`;
   if (info.ready) return `준비 완료! ${info.peerName} 님을 기다려요`;
   if (info.peerReady) return `${info.peerName} 님이 준비했어요. 준비를 눌러 주세요`;
-  return `${play ? play.result : "두 사람이 연결됐어요."} 준비를 눌러 주세요`;
+  if (play) return play.result ? `${play.result} 한 판 더 하려면 재대결 준비를 누르세요` : "결과를 확인하는 중…";
+  return "두 사람이 연결됐어요. 준비를 눌러 주세요";
 }
 
 function resultText(now) {
@@ -80,6 +80,11 @@ function scoreText(s) {
   return `점수 ${s?.score ?? 0} / ${s?.lines ?? 0}줄`;
 }
 
+function showPending(id, count = 0) {
+  setText(id, `대기 방해 ${count}줄`);
+  $(id).classList.toggle("waiting", count > 0);
+}
+
 function render() {
   const now = Date.now();
   const inRoom = !!room;
@@ -96,8 +101,11 @@ function render() {
   setText("result", resultText(now));
   if (info) setText("their-name", `${3 - myRole}P · ${info.peerName}`);
   else if (!closed) setText("their-name", `${3 - myRole}P · 기다리는 중`);
-  setText("my-score", scoreText(mine) + (ATTACK ? ` / 방해 ${mine?.pending ?? 0}` : ""));
+  setText("my-score", scoreText(mine));
   setText("their-score", scoreText(play?.rival));
+  showPending("my-pending", mine?.pending);
+  showPending("their-pending", play?.rival?.pending);
+  setText("ready", play ? "재대결 준비" : "준비");
   draw($("mine"), mine?.cells ?? empty());
   draw($("other"), play?.rival?.cells ?? empty());
   $("ready").disabled = !canReady();
@@ -156,6 +164,9 @@ function valid(p) {
     p.lines >= 0 &&
     p.lines <= 1000 &&
     p.score === p.lines * 100 &&
+    Number.isInteger(p.pending) &&
+    p.pending >= 0 &&
+    p.pending <= 8 &&
     typeof p.done === "boolean" &&
     Array.isArray(p.cells) &&
     p.cells.length === H &&
@@ -169,6 +180,7 @@ function receive(p) {
   if (play.rival && (play.rival.done || p.seq <= play.rival.seq)) return;
   play.rival = p;
   if (ATTACK) {
+    // 누적 줄 수로 계산하므로 같은 소식이 또 와도 겹치지 않고, 중간 소식을 놓쳐도 빠지지 않는다
     const total = Math.floor(p.lines / 3);
     if (total > play.attacks) {
       play.game.addGarbage(total - play.attacks);
