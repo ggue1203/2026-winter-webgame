@@ -4,8 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>회원가입 · 아케이드 오락실</title>
+  <link rel="stylesheet" href="../theme/theme.css">
+  <link rel="stylesheet" href="auth.css">
 </head>
 <body>
-  <!-- 62장에서 작성: ID·이름·생년월일·비밀번호 입력 화면 -->
+  <div class="narrow">
+    <nav aria-label="공통 메뉴">
+      <a class="home-chip" href="../index.html">← 오락실 홈</a>
+    </nav>
+    <h1 class="pixel-title pixel-title-sm">회원가입</h1>
+    <p id="status" class="auth-status" role="status" tabindex="-1">확인 중…</p>
+    <main class="panel">
+      <form id="signup" class="auth-form" novalidate hidden>
+        <ul class="notice">
+          <li>연습용 사이트예요. 이름과 생년월일은 가상으로 넣어 주세요.</li>
+          <li>이메일은 본인 것만 쓰세요. 다른 사람에게는 보이지 않아요.</li>
+          <li>평소 쓰는 비밀번호는 쓰지 마세요. 잊으면 찾을 수 없어요.</li>
+        </ul>
+        <div id="account">
+          <label>이메일
+            <input id="email" class="field" type="email" maxlength="254" autocomplete="username" autocapitalize="none" spellcheck="false">
+          </label>
+          <label>비밀번호 <small>12자 이상</small>
+            <input id="password" class="field" type="password" autocomplete="new-password">
+          </label>
+        </div>
+        <label>ID <small>영문·숫자·밑줄(_) 3~20자</small>
+          <input id="id" class="field" maxlength="20" placeholder="player01" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </label>
+        <label>이름 <small>1~20자, 가상 이름</small>
+          <input id="name" class="field" maxlength="20" placeholder="학생A" autocomplete="off">
+        </label>
+        <label>생년월일 <small>가상 날짜</small>
+          <input id="birth" class="field" type="date" max="9999-12-31" autocomplete="off">
+        </label>
+        <button id="submit" class="btn btn-pink">가입하기</button>
+      </form>
+      <div id="links" class="auth-links" hidden>
+        <a id="to-login" class="btn" href="login.html">로그인으로 이동</a>
+        <button id="logout" class="btn btn-ghost" type="button" hidden>로그아웃</button>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="signup.js"></script>
 </body>
 </html>

@@ -14,6 +14,14 @@ header {
   font-size: 17px;
 }
 
+.member-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
 /* 게임 카드: 작은 게임기 모양, 화면 폭에 맞춰 자동 줄바꿈 */
 .games {
   display: grid;
