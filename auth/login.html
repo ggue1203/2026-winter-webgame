@@ -13,8 +13,23 @@
       <a class="home-chip" href="../index.html">← 오락실 홈</a>
     </nav>
     <h1 class="pixel-title pixel-title-sm">로그인</h1>
-    <!-- 63장에서 이메일과 비밀번호 입력 화면으로 바꾼다 -->
-    <main class="panel">로그인 화면은 준비 중이에요.</main>
+    <p id="status" class="auth-status" role="status" tabindex="-1">확인 중…</p>
+    <main class="panel">
+      <form id="login" class="auth-form" novalidate hidden>
+        <label>이메일
+          <input id="email" class="field" type="email" maxlength="254" autocomplete="username" autocapitalize="none" spellcheck="false">
+        </label>
+        <label>비밀번호
+          <input id="password" class="field" type="password" autocomplete="current-password">
+        </label>
+        <button id="submit" class="btn btn-pink">로그인</button>
+      </form>
+      <div id="links" class="auth-links" hidden>
+        <a id="to-signup" class="btn" href="signup.html">회원가입</a>
+        <button id="logout" class="btn btn-ghost" type="button" hidden>로그아웃</button>
+      </div>
+    </main>
   </div>
+  <script type="module" src="login.js"></script>
 </body>
 </html>
