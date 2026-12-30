@@ -49,3 +49,38 @@
 .auth-form:not([hidden]) + .auth-links {
   margin-top: 18px;
 }
+
+/* 65장: 마이페이지 */
+.profile-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+}
+.profile-info dt {
+  font-family: var(--font-pixel);
+}
+.profile-info dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.profile-note {
+  margin: 10px 0 18px;
+  font-size: 14px;
+  color: #4a4658;
+}
+.my-scores {
+  margin: 22px 0;
+  padding-top: 16px;
+  border-top: 2px dashed var(--ink);
+}
+.my-scores h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.my-scores ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

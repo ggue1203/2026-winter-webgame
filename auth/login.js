@@ -4,12 +4,13 @@ import { MemberError, currentMember, signIn, signOut } from "../lib/auth.js";
 const $ = (id) => document.getElementById(id);
 let busy = false;
 
-// 홈에서 회원 전용 버튼을 누르고 왔으면 로그인한 뒤 그곳으로 보낸다.
+// 회원 전용 화면에 들어가려다 왔으면 로그인한 뒤 그곳으로 보낸다.
 // 주소에 적힌 값은 이 목록에 있을 때만 쓴다
 const NEXT = new Map([
-  ["chat", ["채팅방", "../lobby.html"]],
-  ["rps", ["가위바위보 대전", "../games/rps/multi.html"]],
-  ["tetris", ["블록 릴레이 대전", "../games/tetris/duel.html"]],
+  ["chat", ["채팅방은", "../lobby.html"]],
+  ["rps", ["가위바위보 대전은", "../games/rps/multi.html"]],
+  ["tetris", ["블록 릴레이 대전은", "../games/tetris/duel.html"]],
+  ["profile", ["마이페이지는", "profile.html"]],
 ]);
 const [nextName, nextPage] = NEXT.get(new URLSearchParams(location.search).get("next")) ?? ["", "../index.html"];
 
@@ -74,7 +75,7 @@ $("logout").addEventListener("click", async () => {
 
 try {
   const member = await currentMember();
-  if (!member) show(false, nextName ? `${nextName}은 로그인하고 이용해 주세요` : "이메일과 비밀번호를 입력하세요");
+  if (!member) show(false, nextName ? `${nextName} 로그인하고 이용해 주세요` : "이메일과 비밀번호를 입력하세요");
   else if (member.profile && nextName) location.replace(nextPage);
   else if (member.profile) show(true, `${member.profile.display_name} 님으로 로그인했어요`);
   else location.replace("signup.html");

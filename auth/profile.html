@@ -13,8 +13,34 @@
       <a class="home-chip" href="../index.html">← 오락실 홈</a>
     </nav>
     <h1 class="pixel-title pixel-title-sm">마이페이지</h1>
-    <!-- 65장에서 작성: 내 프로필 화면 (루트의 profile.html은 2~4장 자기소개 페이지) -->
-    <main class="panel">마이페이지는 준비 중이에요.</main>
+    <!-- 65장: 내 프로필 화면 (루트의 profile.html은 2~4장 자기소개 페이지) -->
+    <p id="status" class="auth-status" role="status" tabindex="-1">확인 중…</p>
+    <main id="mypage" class="panel" hidden>
+      <dl class="profile-info">
+        <dt>ID</dt>
+        <dd id="login-id"></dd>
+        <dt>이메일</dt>
+        <dd id="email"></dd>
+        <dt>생년월일</dt>
+        <dd id="birth"></dd>
+      </dl>
+      <p class="profile-note">이메일과 생년월일은 나에게만 보여요. ID와 생년월일은 바꿀 수 없어요.</p>
+      <form id="profile" class="auth-form" novalidate>
+        <label>이름 <small>1~20자, 가상 이름</small>
+          <input id="name" class="field" maxlength="20" autocomplete="off">
+        </label>
+        <button id="submit" class="btn btn-pink">이름 저장</button>
+      </form>
+      <section class="my-scores" aria-labelledby="scores-title">
+        <h2 id="scores-title">내 게임 기록</h2>
+        <!-- 67장에서 회원 점수를 연결한다 -->
+        <ul id="my-scores"><li>게임 기록은 준비 중이에요.</li></ul>
+      </section>
+      <div class="auth-links">
+        <button id="logout" class="btn btn-ghost" type="button">로그아웃</button>
+      </div>
+    </main>
   </div>
+  <script type="module" src="profile.js"></script>
 </body>
 </html>
